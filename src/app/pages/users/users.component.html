@@ -1,0 +1,80 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Users</h2>
+  <button class="btn btn-primary" (click)="open('add')"><i class="fa fa-plus"></i> Add user</button>
+</div>
+<div class="card p-3 mb-3">
+  <div class="row g-2 align-items-center">
+    <div class="col-md-4"><input class="form-control" placeholder="Search name or email" [(ngModel)]="q"></div>
+    <div class="col-md-3">
+      <select class="form-select" [(ngModel)]="roleFilter">
+        <option value="">All roles</option>
+        <option value="admin">Admin</option>
+        <option value="user">User</option>
+        <option value="guest">Guest</option>
+      </select>
+    </div>
+    <div class="col-md-2">
+      <select class="form-select" [(ngModel)]="perPage">
+        <option [value]="5">5 / page</option>
+        <option [value]="8">8 / page</option>
+        <option [value]="10">10 / page</option>
+      </select>
+    </div>
+  </div>
+</div>
+<div class="card p-3 mb-3">
+  <table class="table table-sm table-hover mb-0">
+    <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th>Actions</th></tr></thead>
+    <tbody>
+      <tr *ngFor="let u of paged(); let i = index">
+        <td>{{ i + 1 + ((currentPage-1)*perPage) }}</td>
+        <td>{{u.name}}</td>
+        <td>{{u.email}}</td>
+        <td>{{u.role}}</td>
+        <td>{{u.joined | date:'mediumDate'}}</td>
+        <td>
+          <button class="btn btn-sm btn-outline-secondary" (click)="open('view', u)"><i class="fa fa-eye"></i></button>
+          <button class="btn btn-sm btn-outline-primary" (click)="open('edit', u)"><i class="fa fa-edit"></i></button>
+          <button class="btn btn-sm btn-outline-danger" (click)="del(u.id)"><i class="fa fa-trash"></i></button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="d-flex justify-content-between align-items-center mt-3">
+    <div>Showing {{((currentPage-1)*perPage)+1}} - {{Math.min(currentPage*perPage, filtered().length)}} of {{filtered().length}}</div>
+    <div>
+      <div class="btn-group" role="group">
+        <button class="btn btn-sm btn-outline-primary" [disabled]="currentPage==1" (click)="setPage(currentPage-1)">&laquo;</button>
+        <button class="btn btn-sm btn-outline-primary" *ngFor="let p of [].constructor(totalPages()); let idx=index" (click)="setPage(idx+1)" [class.active]="currentPage==idx+1">{{idx+1}}</button>
+        <button class="btn btn-sm btn-outline-primary" [disabled]="currentPage==totalPages()" (click)="setPage(currentPage+1)">&raquo;</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal" tabindex="-1" [ngClass]="{'show d-block': modalOpen}" *ngIf="modalOpen">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{{ modalMode === 'add' ? 'Add user' : modalMode === 'edit' ? 'Edit user' : 'View user' }}</h5>
+        <button type="button" class="btn-close" (click)="close()"></button>
+      </div>
+      <form [formGroup]="userForm" (ngSubmit)="save()">
+        <div class="modal-body">
+          <div class="mb-2"><label class="form-label">Name</label><input class="form-control" formControlName="name" [readonly]="modalMode==='view'"/></div>
+          <div class="mb-2"><label class="form-label">Email</label><input class="form-control" formControlName="email" [readonly]="modalMode==='view'"/></div>
+          <div class="mb-2"><label class="form-label">Role</label>
+            <select class="form-select" formControlName="role" [disabled]="modalMode==='view'">
+              <option value="admin">Admin</option><option value="user">User</option><option value="guest">Guest</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="close()">Cancel</button>
+          <button type="submit" class="btn btn-primary" *ngIf="modalMode!=='view'" [disabled]="!userForm.valid">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

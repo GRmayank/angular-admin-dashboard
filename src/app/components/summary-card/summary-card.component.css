@@ -1,0 +1,18 @@
+.summary-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  flex: 1;
+  min-width: 180px;
+}
+.summary-card h4 {
+  color: #6c757d;
+  margin-bottom: 8px;
+}
+.summary-card p {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #212529;
+}

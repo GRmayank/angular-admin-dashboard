@@ -1,0 +1,16 @@
+<h2>Dashboard</h2>
+
+<div class="cards-container">
+  <app-summary-card
+    *ngFor="let card of cards"
+    [title]="card.title"
+    [value]="card.value">
+  </app-summary-card>
+</div>
+
+<div class="recent-activity">
+  <h3>Recent Activity</h3>
+  <ul>
+    <li *ngFor="let activity of recentActivities">{{ activity }}</li>
+  </ul>
+</div>

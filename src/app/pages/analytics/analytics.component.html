@@ -1,0 +1,76 @@
+<h2 class="title">Analytics</h2>
+
+<div class="charts-grid">
+
+  <!-- Default chart based on settings -->
+  <div class="chart-box">
+    <h3>Default Chart (from Settings)</h3>
+
+    <div *ngIf="defaultChartType === 'line'">
+      <canvas baseChart
+        [datasets]="lineChartData"
+        [labels]="lineChartLabels"
+        [options]="lineChartOptions"
+        [colors]="lineChartColors"
+        [legend]="lineChartLegend"
+        [chartType]="lineChartType">
+      </canvas>
+    </div>
+
+    <div *ngIf="defaultChartType === 'bar'">
+      <canvas baseChart
+        [datasets]="barChartData"
+        [labels]="barChartLabels"
+        [options]="barChartOptions"
+        [legend]="barChartLegend"
+        [chartType]="barChartType">
+      </canvas>
+    </div>
+
+    <div *ngIf="defaultChartType === 'pie'">
+      <canvas baseChart
+        [data]="pieChartData"
+        [labels]="pieChartLabels"
+        [chartType]="pieChartType"
+        [colors]="pieChartColors">
+      </canvas>
+    </div>
+  </div>
+
+  <!-- Line Chart -->
+  <div class="chart-box">
+    <h3>User Signups (7 Days)</h3>
+    <canvas baseChart
+      [datasets]="lineChartData"
+      [labels]="lineChartLabels"
+      [options]="lineChartOptions"
+      [colors]="lineChartColors"
+      [legend]="lineChartLegend"
+      [chartType]="lineChartType">
+    </canvas>
+  </div>
+
+  <!-- Bar Chart -->
+  <div class="chart-box">
+    <h3>Revenue by Category</h3>
+    <canvas baseChart
+      [datasets]="barChartData"
+      [labels]="barChartLabels"
+      [options]="barChartOptions"
+      [legend]="barChartLegend"
+      [chartType]="barChartType">
+    </canvas>
+  </div>
+
+  <!-- Pie Chart -->
+  <div class="chart-box">
+    <h3>User Roles Distribution</h3>
+    <canvas baseChart
+      [data]="pieChartData"
+      [labels]="pieChartLabels"
+      [chartType]="pieChartType"
+      [colors]="pieChartColors">
+    </canvas>
+  </div>
+
+</div>

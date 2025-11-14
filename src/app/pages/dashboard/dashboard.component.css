@@ -1,0 +1,33 @@
+.cards-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+h2 {
+  text-align: center;
+}
+
+.recent-activity {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.recent-activity h3 {
+  margin-bottom: 10px;
+  color: #343a40;
+}
+
+.recent-activity ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.recent-activity li {
+  padding: 6px 0;
+  border-bottom: 1px solid #eee;
+}
